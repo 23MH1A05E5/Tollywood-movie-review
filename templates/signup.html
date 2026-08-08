@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - Movie Review App{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>Sign Up</h1>
+  <form method="POST" action="{{ url_for('signup') }}">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="{{ username }}" required autofocus
+           placeholder="3-20 chars: letters, numbers, underscore" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required
+           placeholder="Minimum 6 characters" />
+
+    <label for="confirm_password">Confirm Password</label>
+    <input type="password" id="confirm_password" name="confirm_password" required />
+
+    <button type="submit" class="btn-primary">Create Account</button>
+  </form>
+  <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

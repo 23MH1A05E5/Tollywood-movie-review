@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Movies - Movie Review App{% endblock %}
+{% block content %}
+<h1 class="page-title">🎞️ Tollywood Movie Reviews</h1>
+
+<form method="POST" action="{{ url_for('submit_review') }}">
+  <div class="movie-grid">
+    {% for movie in movies %}
+      {% set c = counts[movie.id] %}
+      {% set mine = my_reviews.get(movie.id) %}
+      <div class="movie-card">
+        <div class="poster {{ movie.poster_class }}">
+          <span class="poster-title">{{ movie.name }}</span>
+          <span class="poster-year">{{ movie.year }}</span>
+        </div>
+        <h2 class="movie-name">{{ movie.name }}</h2>
+
+        <textarea name="review_{{ movie.id }}" rows="3"
+          placeholder="Write your review for {{ movie.name }}...">{{ mine.text if mine else '' }}</textarea>
+
+        <div class="counts">
+          <span class="count-pos">👍 Positive: {{ c.positive }}</span>
+          <span class="count-neg">👎 Negative: {{ c.negative }}</span>
+        </div>
+
+        {% if mine %}
+          <div class="my-sentiment sentiment-{{ mine.sentiment|lower }}">
+            Your review was classified as: <strong>{{ mine.sentiment }}</strong>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="submit-row">
+    <button type="submit" class="btn-primary btn-wide">Submit Reviews</button>
+  </div>
+</form>
+{% endblock %}
